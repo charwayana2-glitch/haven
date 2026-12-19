@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ebook Haven</title>
+<meta name="claude:search" content="Ebook Haven is a small three-section website about ebooks. Visitors read why ebooks are handy, browse and search a library of classic free ebooks with cover pictures and short details, and sign up on a contact section. Looks like a simple bookstore or digital library landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --text:#2a2520; --muted:#6f665c; --accent:#b4541f; --accent-text:#ffffff; --line:#e6ddd0;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1c1917;--card:#292524;--text:#f3ece4;--muted:#b3a89b;--accent:#e08a55;--accent-text:#1c1917;--line:#3d3631;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1c1917;--card:#292524;--text:#f3ece4;--muted:#b3a89b;--accent:#e08a55;--accent-text:#1c1917;--line:#3d3631;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+.logo{font-size:1.4rem;font-weight:bold;color:var(--accent)}
+nav button{font:inherit;background:none;border:none;color:var(--text);padding:8px 14px;cursor:pointer;border-radius:6px}
+nav button.active,nav button:hover{background:var(--accent);color:var(--accent-text)}
+main{max-width:980px;margin:0 auto;padding:24px}
+.page{display:none}
+.page.show{display:block}
+.hero{text-align:center;padding:48px 16px}
+.hero h1{font-size:2.4rem;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto 20px}
+.btn{font:inherit;background:var(--accent);color:var(--accent-text);border:none;padding:10px 22px;border-radius:6px;cursor:pointer}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.feature h3{margin:0 0 6px;color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.tools input{flex:1;min-width:180px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text)}
+.chip{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:20px;cursor:pointer}
+.chip.active{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.book img{width:100%;display:block}
+.info{padding:14px}
+.info h3{margin:0}
+.info .by{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.info p{margin:0 0 8px;font-size:.95rem}
+.tag{font-size:.8rem;color:var(--accent)}
+.contact{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;text-align:center}
+.contact input{width:100%;font:inherit;padding:10px;margin:10px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+#msg{color:var(--accent);min-height:1.5em}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">&#128214; Ebook Haven</div>
+  <nav>
+    <button data-page="home" class="active">Home</button>
+    <button data-page="library">Library</button>
+    <button data-page="contact">Contact</button>
+  </nav>
+</header>
+
+<main>
+  <!-- PAGE 1: HOME -->
+  <section id="home" class="page show">
+    <div class="hero">
+      <h1>Read anywhere, anytime</h1>
+      <p>Ebooks are digital books you can read on a phone, tablet or laptop. Carry a whole library in your pocket.</p>
+      <button class="btn" id="goLibrary">Browse the library</button>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>Light to carry</h3><p>Hundreds of books on one device, with no heavy bag.</p></div>
+      <div class="feature"><h3>Easy on the eyes</h3><p>Change the text size, font and brightness to suit you.</p></div>
+      <div class="feature"><h3>Often free</h3><p>Classic books are in the public domain and free to read.</p></div>
+      <div class="feature"><h3>Instant access</h3><p>Download a book in seconds, with no shop trip needed.</p></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: LIBRARY -->
+  <section id="library" class="page">
+    <h2>Our Library</h2>
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search by title or author...">
+    </div>
+    <div class="tools" id="filters"></div>
+    <div class="grid" id="bookGrid"></div>
+  </section>
+
+  <!-- HALF PAGE: CONTACT -->
+  <section id="contact" class="page">
+    <div class="contact">
+      <h2>Stay in the loop</h2>
+      <p>Get a new ebook recommendation every week.</p>
+      <input type="text" id="name" placeholder="Your name">
+      <input type="text" id="email" placeholder="Your email">
+      <button class="btn" id="subscribe">Subscribe</button>
+      <p id="msg"></p>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 Ebook Haven. All books listed are free classics.</footer>
+
+<script>
+// 1. Book data (title, author, genre, short details, cover colour)
+var books = [
+  {title:"Pride and Prejudice", author:"Jane Austen", genre:"Romance", color:"#b5476b", text:"Elizabeth Bennet and Mr Darcy overcome pride and first impressions in Regency England."},
+  {title:"Frankenstein", author:"Mary Shelley", genre:"Horror", color:"#3f5d4a", text:"A young scientist creates life and then faces the terrible cost of his ambition."},
+  {title:"Alice in Wonderland", author:"Lewis Carroll", genre:"Fantasy", color:"#3a6ea5", text:"Alice follows a white rabbit down a hole into a world of nonsense and wonder."},
+  {title:"Dracula", author:"Bram Stoker", genre:"Horror", color:"#6b1f1f", text:"A group of friends hunt the vampire Count Dracula, told through diaries and letters."},
+  {title:"Sherlock Holmes", author:"Arthur Conan Doyle", genre:"Mystery", color:"#7a5a2b", text:"The famous detective solves puzzling cases with sharp logic, helped by Dr Watson."},
+  {title:"The Time Machine", author:"H. G. Wells", genre:"Sci-Fi", color:"#4b3f8c", text:"An inventor travels to the year 802,701 and discovers the far future of humanity."}
+];
+
+// 2. Draw a cover picture as SVG (no image files needed)
+function makeCover(book){
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420">' +
+    '<rect width="300" height="420" fill="' + book.color + '"/>' +
+    '<rect x="16" y="16" width="268" height="388" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>' +
+    '<circle cx="150" cy="130" r="48" fill="#ffffff" fill-opacity="0.2"/>' +
+    '<text x="150" y="140" font-size="40" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif">' + book.title.charAt(0) + '</text>' +
+    '<text x="150" y="240" font-size="24" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif">' + book.title + '</text>' +
+    '<text x="150" y="360" font-size="16" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Georgia,serif">' + book.author + '</text>' +
+    '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+// 3. Show books on the page
+var currentGenre = "All";
+
+function showBooks(){
+  var grid = document.getElementById("bookGrid");
+  var term = document.getElementById("search").value.toLowerCase();
+  grid.innerHTML = "";
+  var count = 0;
+  for (var i = 0; i < books.length; i++){
+    var b = books[i];
+    var matchGenre = (currentGenre === "All" || b.genre === currentGenre);
+    var matchText = (b.title + " " + b.author).toLowerCase().indexOf(term) !== -1;
+    if (matchGenre && matchText){
+      grid.innerHTML += '<div class="book"><img src="' + makeCover(b) + '" alt="Cover of ' + b.title + '">' +
+        '<div class="info"><h3>' + b.title + '</h3><div class="by">by ' + b.author + '</div>' +
+        '<p>' + b.text + '</p><span class="tag">' + b.genre + '</span></div></div>';
+      count++;
+    }
+  }
+  if (count === 0){ grid.innerHTML = "<p>No books found.</p>"; }
+}
+
+// 4. Genre filter buttons
+function makeFilters(){
+  var genres = ["All"];
+  for (var i = 0; i < books.length; i++){
+    if (genres.indexOf(books[i].genre) === -1){ genres.push(books[i].genre); }
+  }
+  var box = document.getElementById("filters");
+  for (var j = 0; j < genres.length; j++){
+    var btn = document.createElement("button");
+    btn.className = "chip" + (genres[j] === "All" ? " active" : "");
+    btn.textContent = genres[j];
+    btn.onclick = function(){
+      currentGenre = this.textContent;
+      var all = box.children;
+      for (var k = 0; k < all.length; k++){ all[k].classList.remove("active"); }
+      this.classList.add("active");
+      showBooks();
+    };
+    box.appendChild(btn);
+  }
+}
+
+// 5. Switch between pages
+function showPage(id){
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++){ pages[i].classList.remove("show"); }
+  document.getElementById(id).classList.add("show");
+  var tabs = document.querySelectorAll("nav button");
+  for (var j = 0; j < tabs.length; j++){
+    tabs[j].classList.toggle("active", tabs[j].getAttribute("data-page") === id);
+  }
+}
+
+var tabs = document.querySelectorAll("nav button");
+for (var t = 0; t < tabs.length; t++){
+  tabs[t].onclick = function(){ showPage(this.getAttribute("data-page")); };
+}
+document.getElementById("goLibrary").onclick = function(){ showPage("library"); };
+document.getElementById("search").oninput = showBooks;
+
+// 6. Subscribe box
+document.getElementById("subscribe").onclick = function(){
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var msg = document.getElementById("msg");
+  if (name === "" || email.indexOf("@") === -1){
+    msg.textContent = "Please enter your name and a valid email.";
+  } else {
+    msg.textContent = "Thank you, " + name + "! You’re subscribed.";
+  }
+};
+
+makeFilters();
+showBooks();
+</script>
+</body>
+</html>
